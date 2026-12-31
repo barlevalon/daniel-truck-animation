@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
-          printf '%s\n' "${{ secrets.ANSIBLE_SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          printf '%s\n' "${{ secrets.SITE_PUBLISH_SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
 
       - name: Connect to Tailscale
@@ -54,4 +54,4 @@ jobs:
         run: ssh-keyscan -H personal >> ~/.ssh/known_hosts
 
       - name: Deploy to personal
-        run: rsync --delete -az public/ ansible@personal:/srv/homelab/runtime/truck/site/
+        run: rsync --delete -rtz public/ site-publish@personal:/var/lib/kielbasa-personal/truck/site/

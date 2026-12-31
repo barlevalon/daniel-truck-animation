@@ -1,2 +1,2 @@
 publish:
-	rsync --delete -az public/ ansible@personal:/srv/homelab/runtime/truck/site/
+	rsync --delete -rtz public/ site-publish@personal:/var/lib/kielbasa-personal/truck/site/
